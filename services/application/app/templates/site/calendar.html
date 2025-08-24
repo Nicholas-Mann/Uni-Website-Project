@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+{% block title %}Calendar{% endblock %}
+{% block head %}
+	{{ super() }}
+	<meta name="theme-color" content="#fff" />
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/calendar.css') }}">
+{% endblock %}
+{% block body %}
+<div class="d-flex align-items-start">
+	{% include "ui_snippets/sidebar-sep.html" %}
+	<div class="tab-content">
+		<h2 class="tab-content-title">
+			Calendar
+		</h2>
+		<hr />
+		<nav class="navbar nav-pills navbar-expand-lg overflow-x-auto" id="facility-tab">
+			<ul class="navbar-nav mx-auto">
+				{% for facility in facilities %}
+				<li class="nav-item facilities-item 
+					{% if request.path.startswith('/calendar/'+facility.id|string) %}active{% endif %}">
+					<a href="{{ url_for('app_views.calendar',fac_id=facility.id,time_index=0) }}">
+						<button class="btn btn-light py-2" role="button"
+							id="Facility:{{ facilities.index(facility) }}">
+							{{ facility.name }}
+						</button>
+					</a>
+				</li>
+				{% endfor %}
+			</ul>
+		</nav>
+		<div class="container mt-5 p-0 table-container">
+			<div class="row" id="table-wrapper">
+				<div class="col-md-12">
+					<div class="table-controls">
+						{% if request.path.split('/')[3]|int == 0 %}
+						<button class="btn btn-light table-control-left btn-unavailable" role="button" id="left-btn" disabled>
+							<i class="bi bi-chevron-left"></i>
+							Previous Week
+						</button>
+						{% else %}
+						<a href="{{ url_for('app_views.calendar',fac_id=request.path.split('/')[2],time_index=-1+request.path.split('/')[3]|int) }}">
+							<button class="btn btn-light table-control-left" role="button" id="left-btn">
+								<i class="bi bi-chevron-left"></i>
+								Previous Week
+							</button>
+						</a>
+						{% endif %}
+						{% if request.path.split('/')[3]|int == 2 %}
+						<button class="btn btn-light table-control-right btn-unavailable" role="button" id="right-btn" disabled>
+							Next Week
+							<i class="bi bi-chevron-right"></i>
+						</button>
+						{% else %}
+						<a href="{{ url_for('app_views.calendar',fac_id=request.path.split('/')[2],time_index=1+request.path.split('/')[3]|int) }}">
+							<button class="btn btn-light table-control-right" role="button" id="right-btn">
+								Next Week
+								<i class="bi bi-chevron-right"></i>
+							</button>
+						</a>
+						{% endif %}
+					</div>
+				</div>
+				<div class="col-md-12" id="table-container-body">
+					<table class="table table-bordered" id="timetable">
+						<thead>
+							<tr>
+								<th></th>
+								{% for d in dates %}
+								<th>{{ d }}</th>
+								{% endfor %}
+							</tr>
+						</thead>
+						<tbody id="tableContents">
+							{% for y in range(booking_slots[0]|length) %}
+							<tr>
+								{% for x in range(booking_slots|length) %}
+								{% set slot = booking_slots[x][y] %}
+								<td>
+									{% if slot.tag == "Label" %}
+									{{ slot.start_time[:5] }}
+									{% elif slot.tag == "Unavailable" %}
+									<button class="cal-btn btn-unavailable" disabled>
+										{{ slot.tag }}
+									</button>
+									{% elif slot.tag == "General Use" %}
+									<a href="{{ url_for('app_views.add_to_cart',slot_id=slot.id) }}">
+										{% if 'cart' in session %}
+											{% if slot.id|string in session['cart'] %}
+											<button class="cal-btn" 
+												style="background-color: #007bff; color: white;">
+												<i class="bi bi-check-circle-fill"></i> Selected
+											</button>
+											{% else %}
+											<button class="cal-btn btn-available">
+												{{ slot.booked }} / {{ slot.capacity }}
+											</button>
+											{% endif %}
+										{% else %}
+										<button class="cal-btn btn-available">
+											{{ slot.booked }} / {{ slot.capacity }}
+										</button>
+										{% endif %}
+									</a>
+									{% elif slot.tag == "Event" %}
+									<a href="{{ url_for('app_views.add_to_cart',slot_id=slot.id) }}">
+										{% if 'cart' in session %}
+											{% if slot.id|string in session['cart'] %}
+											<button class="cal-btn" 
+												style="background-color: #007bff; color: white;">
+												<i class="bi bi-check-circle-fill"></i> Selected
+											</button>
+											{% else %}
+											<button class="cal-btn btn-available">
+												{{ slot.event_name }}
+											</button>
+											{% endif %}
+										{% else %}
+										<button class="cal-btn btn-available">
+											{{ slot.event_name }}
+										</button>
+										{% endif %}
+									</a>
+									{% elif slot.tag == "Booked" %}
+									<button class="cal-btn btn-booked">
+										Booked
+									</button>
+									{% endif %}
+								</td>
+								{% endfor %}
+							</tr>
+							{% endfor %}
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+	<button id="cart-btn" class="btn btn-primary" type="button" data-bs-toggle="offcanvas"
+		data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
+		<i class="bi bi-bag-check-fill"></i>
+		{% if 'cart' in session %}
+			{% if session['cart']|length > 0 %}
+			<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+				{{ session['cart']|length }}
+				<span class="visually-hidden">unread messages</span>
+			</span>
+			{% endif %}
+		{% endif %}
+	</button>
+	<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
+		<div class="offcanvas-header">
+			<h5 class="offcanvas-title" id="offcanvasRightLabel">My Cart</h5>
+			<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+		</div>
+		<div class="offcanvas-body">
+			{% if 'cart' in session %}
+				{% if session['cart']|length > 0 %}
+					{% for slot in basket %}
+					<div class="alert alert-light d-flex justify-content-between" role="alert">
+						<div>
+							<b>{{ slot.name }}</b> <br>
+							{{ slot.date }} <br>
+							{{ slot.start_time }} - {{ slot.end_time }} <br>
+						</div>
+						<div class="d-flex align-items-center">
+							&pound;
+							{% if session['user']['isMember'] %}
+							<span>0.00</span>
+							{% else %}
+							<span>{{"{:.2f}".format(slot.price)}}</span>
+							{% endif %}
+						</div>
+					</div>
+					{% endfor %}
+					<hr/>
+					<div class="mt-4 text-end">
+						<h4 class="mb-4">
+							<small style="font-size: 16px; color: gray;">
+								Total:
+							</small>&nbsp;
+							{% if session['user']['isMember'] %}
+							&pound;0.00
+							{% else %}
+								{% if discount != total %}
+								<del style="font-size: 16px; color: gray;">
+									&pound;{{ "{:.2f}".format(total) }}
+								</del>&nbsp;
+								&pound;{{ "{:.2f}".format(discount) }}
+								{% else %}
+								&pound;{{ "{:.2f}".format(total) }}
+								{% endif %}
+							{% endif %}
+						</h4>
+						{% if session['user']['isEmployee'] %}
+							<button class="btn btn-primary mb-3" type="button" data-bs-toggle="collapse" data-bs-target=".multi-collapse" aria-expanded="false" aria-controls="selfBooking customerBooking">
+								<i class="bi bi-person-circle"></i> 
+								Booking for customer?
+							</button>
+							<div class="collapse multi-collapse show" id="selfBooking">
+								<a href="{{ url_for('app_views.clear_cart') }}">
+									<button class="btn btn-light py-2 px-3 mb-3">
+										Clear Cart
+									</button></a>
+								<a href="{{ url_for('app_views.checkout') }}">
+									<button class="btn btn-primary ms-2 py-2 px-3 mb-3" 
+										id="checkout">
+										Checkout
+									</button>
+								</a>
+							</div>
+							<div class="collapse multi-collapse card p-3" id="customerBooking">
+								<form method="post" action="{{ url_for('app_views.book_customer') }}">
+									<div class="input-group my-3">
+										<input class="form-control" type="email" placeholder="Customer Email" name="customer-email">
+									</div>
+									<a href="{{ url_for('app_views.clear_cart') }}">
+										<button class="btn btn-light py-2 px-3 mb-3">
+											Clear Cart
+										</button></a>
+									<input type="submit" class="btn btn-primary ms-2 py-2 px-3 mb-3" 
+										id="bookCustomer" value="Book for Customer">
+								</form>
+							</div>
+						{% else %}
+							<a href="{{ url_for('app_views.clear_cart') }}">
+								<button class="btn btn-light py-2 px-3 mb-3">
+									Clear Cart
+								</button></a>
+							{% if session['user']['isMember'] %}
+								<a href="{{ url_for('app_views.checkout') }}">
+									<button class="btn btn-primary ms-2 py-2 px-3 mb-3" 
+										id="checkout">
+										Checkout
+									</button>
+								</a>
+							{% else %}
+								<button class="btn btn-primary ms-2 py-2 px-3 mb-3" 
+									id="checkout">
+									Checkout
+								</button>
+							{% endif %}
+						{% endif %}
+					</div>
+				{% else %}
+				<div class="alert alert-light" role="alert">
+					Your cart is empty.
+				</div>
+				{% endif %}
+			{% else %}
+				<div class="alert alert-light" role="alert">
+					Your cart is empty.
+				</div>
+			{% endif %}
+		</div>
+	</div>
+</div>
+<script src="https://js.stripe.com/v3/"></script>
+<script src="{{ url_for('static', filename='js/payment.js') }}"></script>
+{% endblock %}

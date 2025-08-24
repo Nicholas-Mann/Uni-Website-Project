@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}GymCorp{% endblock %}
+{% block head %}
+    {{ super() }}
+{% endblock %}
+{% block body %}
+<div class="wrapper">
+    {% include "ui_snippets/navbar.html" %}
+    <div class="row" id="content">
+        <div class="cover"></div>
+        <div style="z-index: 2;">
+            <div class="row">
+                <div class="col-md-6 col-sm-12" id="wordbox">
+                    <div class="h-100 d-flex align-items-center">
+                        <div>
+                            <h1 class="py-2 px-5">
+                                Welcome to GymCorp 👋
+                            </h1>
+                            <p class="py-2 px-5 mb-4">
+                                We offer a range of facilities from squash courts to a climbing
+                                wall and swimming pool. Sign up now for £35 a month or £300 a year!
+                            </p>
+                            <a href="{{ url_for('app_views.signup') }}" class="mx-5">
+                                <button class="btn btn-primary px-3 py-2">
+                                    Create free GymCorp account
+                                </button>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="h-100">
+                        <img src="{{ url_for('static', filename='images/hero.jpg') }}" alt="hero" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr />
+    <div class="m-5">
+        <h2>Membership Plans</h2>
+        <p>A little something for everyone.</p>
+    </div>
+    {% include "ui_snippets/membership.html" %}
+</div>
+{% include "ui_snippets/footer.html" %}
+{% endblock %}

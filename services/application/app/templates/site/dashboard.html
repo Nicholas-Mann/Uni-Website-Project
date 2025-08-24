@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block head %}
+    {{ super() }}
+    <meta name="theme-color" content="#fff" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+{% endblock %}
+{% block body %}
+<div class="d-flex align-items-start">
+    {% include "ui_snippets/sidebar-sep.html" %}
+    <div class="tab-content">
+        <div class="tab-content-title">
+            {% if 'admin' in session %}
+            <h2>Admin</h2>
+            {% else %}
+            <h2>Featured</h2>
+            {% endif %}
+            <hr />
+        </div>
+        <br />
+        <div class="card">
+            <div class="card-header">
+                Featured
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Special Offerings</h5>
+                <p class="card-text">Book 3 and more sessions in a 7 day period to get a 15% off discount.</p>
+                <a href="{{url_for('app_views.calendar',fac_id=1,time_index=0)}}" 
+                    class="btn btn-primary">Book one now</a>
+            </div>
+        </div>
+        <br />
+        <br />
+        {% if 'admin' in session %}
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <h2>Analytics</h2>
+        <hr />
+        <div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="card p-3 mb-3"><canvas id="myChart"></canvas></div>
+                    <div class="card p-3"><canvas id="myChart3"></canvas></div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="card p-3 h-100"><canvas id="myChart2"></canvas></div>
+                </div>
+            </div>
+            <div id="facility-data" class="visually-hidden">{{ data['facility'] }}</div>
+            <div id="activity-data" class="visually-hidden">{{ data['activity'] }}</div>
+        </div>
+        <script src="{{ url_for('static', filename='js/graph.js') }}"></script>
+        {% else %}
+        <h2>Upcoming</h2>
+        <hr />
+        <br />
+        <div class="row">
+            {% if bookings|length == 0 %}
+            <div class="col-sm-12 mb-4">
+                <div class="alert alert-light">
+                    <h5 class="alert-heading">You don't have any booking yet.</h5>
+                    <p>Book a session now to start enjoying your GymCorp experience.</p>
+                    <hr />
+                    <a href="{{ url_for('app_views.calendar',fac_id=1,time_index=0) }}">
+                        <button class="btn btn-primary">Book Now</button>
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            {% for booking in bookings %}
+                {% if bookings.index(booking) % 2 == 1%}
+                <div class="col-sm-6 mb-4 mb-sm-0">
+                {% else %}
+                <div class="col-sm-6 mb-4">
+                {% endif %}
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ booking.facility_name }}</h5>
+                            <p class="card-text">
+                                {{ booking.slot_date }} <br/>
+                                {{ booking.slot_start_time }} - {{ booking.slot_end_time }}
+                            </p>
+                            <a href="{{ url_for('app_views.remove_booking',booking_id=booking.id) }}" class="btn btn-outline-primary">
+                                Cancel Booking
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

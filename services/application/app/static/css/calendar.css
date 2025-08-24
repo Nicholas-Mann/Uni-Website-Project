@@ -1,0 +1,192 @@
+.tab-content
+{
+    height: 100%;
+    max-height: 100vh !important;
+    min-height: 0 !important;
+}
+
+.table-container
+{
+    width: 100%;
+    /* overflow-x: scroll;
+    overflow-y: hidden; */
+}
+
+#table-container-body
+{
+    width: 100%;
+    overflow-x: scroll;
+    overflow-y: hidden;
+}
+
+.facilities-item button
+{
+    border-radius: 30px;
+    background-color: transparent;
+    border: none !important;
+}
+
+#facility-tab ul
+{
+    padding: 5px;
+    border-radius: 35px;
+    background-color: whitesmoke !important;
+    flex-wrap: nowrap !important;
+    flex-direction: row !important;
+    white-space: nowrap !important;
+}
+
+#facility-tab ul .active button
+{
+    background-color: #007bff !important;
+    color: white !important;
+}
+
+table
+{
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    min-width: 1014px;
+}
+
+thead
+{
+    position: sticky;
+    top: -30px;
+    background-color: white;
+}
+
+table button
+{
+    border-radius: 5px;
+    border: 0;
+}
+
+.btn-unavailable
+{
+    background-color: transparent;
+    /* border: 1px dashed #eeeeee !important; */
+    color: rgb(200, 200, 200) !important;
+    cursor: not-allowed;
+}
+
+.btn-available
+{
+    background-color: #eee;
+    color: #444 !important;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-available:hover
+{
+    background-color: #007bff;
+    color: white !important;
+}
+
+.btn-booked
+{
+    background-color: rgb(221, 244, 255);
+    color: rgb(9, 105, 218) !important;
+    /* border: 1px rgb(9, 105, 218) solid !important; */
+}
+
+th,
+td
+{
+    width: 10%;
+    padding: 10px !important;
+    text-align: center;
+    border: 0 solid white !important;
+}
+
+tr
+{
+    margin-top: 10px !important;
+    margin-bottom: 10px !important;
+}
+
+.table-controls
+{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.table-control-left,
+.table-control-right
+{
+    height: 100%;
+    font-size: 16px;
+    padding: 0 10px;
+    border: none;
+    background-color: transparent !important;
+}
+
+.cal-btn {
+    border: none;
+    color: #000000;
+    width: 100%;
+    padding: 10px 10px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    border-radius: 30px;
+}
+
+#cart
+{
+    /* position: fixed;
+    bottom: 0; */
+    width: 100%;
+    height: 60px;
+    background-color: white;
+    border-top: #eeeeee 1px solid;
+}
+
+#cart button
+{
+    margin-right: 20px;
+}
+
+#cart-btn
+{
+    font-size: 20px;
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    border-radius: 30px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+#offcanvasRight button
+{
+    border-radius: 25px;
+}
+
+@media screen and (max-width: 768px)
+{
+    #cart-btn
+    {
+        right: 20px;
+        bottom: 100px;
+    }
+
+    #table-container-body
+    {
+        padding: 0 !important;
+    }
+
+    #table-wrapper
+    {
+        margin-left: -24px !important;
+        margin-right: -24px !important;
+    }
+
+    #offcanvasRight
+    {
+        border-left: none !important;
+    }
+
+}

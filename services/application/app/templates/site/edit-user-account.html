@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Edit Account{% endblock %}
+{% block head %}
+    {{ super() }}
+    <meta name="theme-color" content="#fff" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+{% endblock %}
+{% block body %}
+<div class="d-flex align-items-start">
+    {% include "ui_snippets/sidebar-sep.html" %}
+    <div class="tab-content">
+        <div class="row">
+            <div class="col-md-8 col-sm-12">
+                <div data-bs-spy="scroll" data-bs-target="#list-example" data-bs-smooth-scroll="true"
+                    class="scrollspy-example" tabindex="0">
+                    {% if errors %}
+                    <div class="message-bar">
+                        <div class="alert alert-danger rounded-0 text-center" role="alert">
+                            {% for error in errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                    <h4>{{ session['current-user']['name'] }}</h4>
+                    <hr />
+                    <h4 id="list-item-1" class="mt-5">Account Info</h4>
+                    <hr />
+                    <form method="post" action="{{ url_for('app_views.edit_user_account') }}">
+                        {{ form.csrf_token }}
+                        <div class="mb-3">
+                            <label for="formGroupExampleInput" class="form-label">Username</label>
+                            <div class="input-group">
+                                <div class="input-group-text">@</div>
+                                {{ form.name(class="form-control", id="formGroupExampleInput", placeholder="Username", value=session['current-user']['name']) }}
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="formGroupExampleInput" class="form-label">Phone</label>
+                            <div class="input-group">
+                                <div class="input-group-text">+44</div>
+                                {{ form.phone(class="form-control", id="formGroupExampleInput", placeholder="Phone", value=session['current-user']['phone']) }}
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="formGroupExampleInput2" class="form-label">Email address</label>
+                            {{ form.email(class="form-control", id="formGroupExampleInput", placeholder="Email address", value=session['current-user']['email']) }}
+                        </div>
+                        <input type="submit" class="btn btn-primary" value="Save Changes" />
+                    </form>
+                    <h4 id="list-item-2" class="mt-5">Membership</h4>
+                    <hr />
+                    {% if session['current-user']['isMember'] %}
+                    <div class="mb-3">
+                        <label for="formGroupExampleInput" class="form-label">Membership plan</label>
+                        <select class="form-select" aria-label="Default select example">
+                            <option selected>Renewed Monthly</option>
+                            <option value="1">Renewed Annually</option>
+                            <option value="2">GymCorp Plus</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="cancel-membership">Cancel membership</button>
+                    {% else %}
+                    <div class="mb-3">
+                        <button type="button" class="btn btn-primary" id="buy-membership">Become a member</button>
+                    </div>
+                    {% endif %}
+                    <h4 id="list-item-3" class="mt-5">Billing Info</h4>
+                    <hr />
+                    <div class="mb-3">
+                        <label for="formGroupExampleInput" class="form-label">Name on card</label>
+                        <div class="input-group">
+                            <span class="input-group-text">First and last name</span>
+                            <input type="text" aria-label="First name" class="form-control">
+                            <input type="text" aria-label="Last name" class="form-control">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="formGroupExampleInput2" class="form-label">Another label</label>
+                        <input type="text" class="form-control" id="formGroupExampleInput2"
+                            placeholder="Another input placeholder">
+                    </div>
+                    <h4 id="list-item-4" class="mt-5">Notifications</h4>
+                    <hr />
+                    <div class="mb-3">
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" role="switch"
+                                id="flexSwitchCheckDefault">
+                            <label class="form-check-label" for="flexSwitchCheckDefault">
+                                Email with exclusive membership offerings
+                            </label>
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" role="switch"
+                                id="flexSwitchCheckChecked" checked>
+                            <label class="form-check-label" for="flexSwitchCheckChecked">
+                                SMS messages when booking is confirmed
+                            </label>
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" role="switch"
+                                id="flexSwitchCheckDisabled" disabled>
+                            <label class="form-check-label" for="flexSwitchCheckDisabled">
+                                SMS messages when booking is changed or cancelled
+                            </label>
+                        </div>
+                    </div>
+                    <input type="submit" class="btn btn-primary" value="Save Changes" />
+                    <h4 id="list-item-5" class="mt-5">Account Status</h4>
+                    <hr />
+                    <div class="mb-3">
+                        <button class="btn btn-primary" onclick="window.location.href='logout';">Log Out</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" id="account-menu">
+                <div id="list-example" class="list-group">
+                    <a class="list-group-item list-group-item-action" href="#list-item-1">Account Info</a>
+                    <a class="list-group-item list-group-item-action" href="#list-item-2">Membership</a>
+                    <a class="list-group-item list-group-item-action" href="#list-item-3">Billing Info</a>
+                    <a class="list-group-item list-group-item-action" href="#list-item-4">Notifications</a>
+                    <a class="list-group-item list-group-item-action" href="#list-item-5">Account Status</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://js.stripe.com/v3/"></script>
+<script src="{{ url_for('static', filename='js/payment.js') }}"></script>
+{% endblock %}

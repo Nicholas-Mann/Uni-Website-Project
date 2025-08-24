@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Sign up{% endblock %}
+{% block head %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/central.css') }}">
+    <style>
+        #password
+        {
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        #confirm-password
+        {
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+        }
+    </style>
+{% endblock %}
+{% block body %}
+{% if errors %}
+<div class="message-bar">
+    <div class="alert alert-danger rounded-0 text-center" role="alert">
+        {% for error in errors %}
+            {{ error }}
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+<div>
+    <form method="post" action="{{ url_for('app_views.signup') }}" class="user-form border p-5">
+        {{ form.csrf_token }}
+        <h2>Sign up</h2>
+        <span>Get your GymCorp account to book & enjoy</span>
+        <div class="form-group my-3">
+            <label class="visually-hidden" for="inlineFormInputGroupUsername">Username</label>
+            <div class="input-group">
+                <div class="input-group-text">@</div>
+                {{ form.name(class='form-control p-3', id='inlineFormInputGroupUsername', placeholder='Username') }}
+            </div>
+        </div>
+        <div class="form-group my-3">
+            <label class="visually-hidden" for="inlineFormInputGroupPhone">Username</label>
+            <div class="input-group">
+                <div class="input-group-text">+44</div>
+                {{ form.phone(class='form-control p-3', id='inlineFormInputGroupPhone', placeholder='Phone') }}
+            </div>
+        </div>
+        <div class="form-group my-3">
+            {{ form.email(class='form-control p-3', placeholder='Email')}}
+        </div>
+        <div class="form-group my-3">
+            {{ form.password(class='form-control p-3', placeholder='Password', id='password')}}
+            {{ form.confirmPassword(class='form-control p-3 border-top-0', placeholder='Confirm Password', id='confirm-password')}}
+        </div>
+        <button type="submit" class="btn btn-primary p-3 my-3">Sign up</button>
+        <span>Already a member? <a href="{{ url_for('app_views.login') }}">Sign in</a>.</span>
+        <!-- <h5>OR</h5> -->
+        <button type="submit" class="btn btn-outline-secondary p-3 mt-3">
+            <i class="bi bi-google"></i>&nbsp;
+            Sign up with Google
+        </button>
+    </form>
+</div>
+{% endblock %}

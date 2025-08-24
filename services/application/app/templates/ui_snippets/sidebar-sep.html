@@ -1,0 +1,59 @@
+<div class="nav flex-column nav-pills p-3" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+    <div id="logobox" style="text-align: center;">
+        <a href="{{ url_for('app_views.index') }}">
+            <img src="{{ url_for('static', filename='images/dumbbell.svg') }}" 
+            style="transform: rotate(135deg);" alt="logo" width="24" height="24">
+        </a>
+        <hr/>
+    </div>
+    <a href="{{ url_for('app_views.dashboard') }}" id="v-pills-home-tab" 
+        class="nav-link {% if request.path == url_for('app_views.dashboard') %}active{% endif %}">
+        <i class="bi bi-house-fill"></i>
+    </a>
+    {% if 'admin' in session %}
+    <a href="{{ url_for('admin_views.admin_facilities') }}" id="v-pills-profile-tab"
+        class="nav-link {% if request.path == url_for('admin_views.admin_facilities') %}active{% endif %}">
+        <i class="bi bi-card-list"></i>
+    </a>
+    <a href="{{ url_for('admin_views.admin_pricing') }}" id="v-pills-profile-tab"
+        class="nav-link {% if request.path == url_for('admin_views.admin_pricing') %}active{% endif %}">
+        <i class="bi bi-tags-fill"></i>
+    </a>
+    <a href="{{ url_for('admin_views.admin_users') }}" id="v-pills-settings-tab" 
+        class="nav-link {% if request.path == url_for('admin_views.admin_users') or request.path == url_for('app_views.book_for_user') or request.path == url_for('app_views.edit_user_account') %}active{% endif %}">
+        <i class="bi bi-person-circle"></i>
+    </a>
+    <a href="{{ url_for('admin_views.admin_employees') }}" id="v-pills-settings-tab" 
+        class="nav-link {% if request.path == url_for('admin_views.admin_employees') %}active{% endif %}">
+        <i class="bi bi-person-badge"></i>
+    </a>
+    <a href="{{ url_for('app_views.logout') }}" id="v-pills-logout-tab" class="nav-link">
+        <i class="bi bi-box-arrow-left"></i>
+    </a>
+    {% elif session['user']['isEmployee']  %}
+    <a href="{{ url_for('app_views.calendar',fac_id=1,time_index=0) }}" id="v-pills-profile-tab"
+        class="nav-link {% if request.path.startswith('/calendar') %}active{% endif %}">
+        <i class="bi bi-calendar2-check-fill"></i>
+    <a href="{{ url_for('app_views.users') }}" id="v-pills-settings-tab" 
+        class="nav-link {% if request.path == url_for('app_views.users') or request.path == url_for('app_views.book_for_user') or request.path == url_for('app_views.edit_user_account') %}active{% endif %}">
+        <i class="bi bi-person-circle"></i>
+    </a>
+    <a href="{{ url_for('app_views.account') }}" id="v-pills-settings-tab" 
+        class="nav-link {% if request.path == url_for('app_views.account') %}active{% endif %}">
+        <i class="bi bi-person-badge"></i>
+    </a>
+    {% else %}
+    <a href="{{ url_for('app_views.calendar',fac_id=1,time_index=0) }}" id="v-pills-profile-tab"
+        class="nav-link {% if request.path.startswith('/calendar') %}active{% endif %}">
+        <i class="bi bi-calendar2-check-fill"></i>
+    </a>
+    <a href="{{ url_for('app_views.favorite') }}" id="v-pills-messages-tab" 
+        class="nav-link {% if request.path == url_for('app_views.favorite') %}active{% endif %}">
+        <i class="bi bi-bookmarks-fill"></i>
+    </a>
+    <a href="{{ url_for('app_views.account') }}" id="v-pills-settings-tab" 
+        class="nav-link {% if request.path == url_for('app_views.account') %}active{% endif %}">
+        <i class="bi bi-person-circle"></i>
+    </a>
+    {% endif %}
+</div>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Favorite{% endblock %}
+{% block head %}
+    {{ super() }}
+    <meta name="theme-color" content="#fff" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+{% endblock %}
+{% block body %}
+<div class="d-flex align-items-start">
+    {% include "ui_snippets/sidebar-sep.html" %}
+    <div class="tab-content">
+        <h2 class="tab-content-title">
+            Favourite
+        </h2>
+        <hr/>
+    </div>
+</div>
+{% endblock %}

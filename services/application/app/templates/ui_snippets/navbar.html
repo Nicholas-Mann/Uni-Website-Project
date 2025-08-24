@@ -1,0 +1,64 @@
+{% block navbar %}
+<nav class="home-navbar navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="{{url_for('app_views.index')}}">
+            <img src="{{ url_for('static', filename='images/dumbbell.svg') }}" alt="logo" width="26" height="26"
+                class="d-inline-block align-text-top" style="transform: rotate(135deg);">
+            GymCorp
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mb-2 mb-lg-0">
+                <!-- <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#">Home</a>
+                </li> -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        Membership
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Purchase Monthly</a></li>
+                        <li><a class="dropdown-item" href="#">Purchase Annually</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="#">Join GymCorp Plus</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Find Us</a>
+                </li>
+                <li class="nav-item align-items-center p-2" id="vr">
+                    <div class="vr h-100"></div>
+                </li>
+                <li class="nav-item">
+                    <a href="{{url_for('admin_views.admin_login')}}" class="nav-link">
+                        Admin
+                    </a>
+                </li>
+            </ul>
+            <div class="ms-auto">    
+                {% if g.user %}
+                <a href="{{url_for('app_views.dashboard')}}">
+                    <button class="btn btn-light py-2" type="button">
+                        My Dashboard
+                    </button></a>
+                {% else %}
+                <a href="{{url_for('app_views.login')}}">
+                    <button class="btn btn-outline-primary py-2 me-2" type="button" id="button-addon2">
+                        Sign In
+                    </button></a>
+                <a href="{{url_for('app_views.signup')}}">
+                    <button class="btn btn-primary py-2" type="button" id="button-addon2">
+                        Sign Up
+                    </button></a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>
+{% endblock %}

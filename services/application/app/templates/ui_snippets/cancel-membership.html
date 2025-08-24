@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Canceled Successfully{% endblock %}
+{% block head %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/central.css') }}">
+{% endblock %}
+{% block body %}
+<div class="alert alert-light p-5" role="alert" style="text-align: center;">
+    <h4>
+        Your membership has been canceled.
+    </h4>
+    <br/>
+    <a href="{{ url_for('app_views.dashboard') }}">
+        <button class="btn btn-primary">
+            Return to dashboard
+        </button>
+    </a>
+</div>
+{% endblock %}

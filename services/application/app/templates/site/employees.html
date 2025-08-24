@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Employees{% endblock %}
+{% block head %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+{% endblock %}
+{% block body %}
+{% if errors %}
+<div class="message-bar">
+    <div class="alert alert-danger rounded-0 text-center" role="alert">
+        {% for error in errors %}
+            {{ error }}
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+<div class="d-flex align-items-start">  
+    {% include "ui_snippets/sidebar-sep.html" %}
+    <div class="tab-content">
+        <div class="tab-content-title">
+            <h2>Employee Accounts</h2>
+            <hr />
+        </div>
+        <button class="btn btn-primary my-4" type="button" data-bs-toggle="collapse" data-bs-target="#newEmployee"
+                aria-expanded="false" aria-controls="newEmployee">
+            <i class="bi bi-plus-circle-fill"></i>
+            Add new employee
+        </button>
+        <div class="collapse" id="newEmployee">
+            <form method="post" action="{{ url_for('admin_views.admin_employees') }}" class="form form-horizontal">
+                {{ userForm.csrf_token }}
+                <div class="d-flex justify-content-center">
+                    <div class="input-group w-auto">
+                        {{ userForm.name(class='form-control', placeholder='Name') }}
+                        {{ userForm.email(class='form-control', placeholder='Email') }}
+                        {{ userForm.phone(class='form-control', placeholder='Phone Number') }}
+                        {{ userForm.password(class='form-control', placeholder='Password') }}
+                        {{ userForm.confirmPassword(class='form-control', placeholder='Confirm Password') }}
+                        <button class="btn btn-primary" type="submit" data-mdb-ripple-color="dark">
+                            <i class="bi bi-person-add" style="font-size: 1.2vw;"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <table class="table">
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Phone Number</th>
+                <th scope="col"></th>
+            </tr>
+            {% for user in users %}
+            {% if user.isEmployee %}
+            <tr style="vertical-align: middle;">
+                <td scope="row">{{ user.id }}</td>
+                <td>{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.phone }}</td>
+                <td style="text-align: right;">
+                    <form method="post">
+                        <button type="submit" class="btn btn-primary" name="edit" value="{{ user.id }}"><i class="bi bi-pencil-square" style="font-size: 1.2vw;"></i></button>
+                        <button type="submit" class="btn btn-danger" name="delete" value="{{ user.id }}"><i class="bi bi-trash" style="font-size: 1.2vw;"></i></button>
+                    </form>
+                </td>
+            </tr>
+            {% endif %}
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock %}

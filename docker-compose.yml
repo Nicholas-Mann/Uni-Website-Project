@@ -1,0 +1,14 @@
+version: '3'
+services:
+  application:
+    image: application:latest
+    ports:
+      - "9000:9000"
+  account:
+    image: account:latest
+    ports:
+      - "9001:9001"
+  booking:
+    image: booking:latest
+    ports:
+      - "9002:9002"

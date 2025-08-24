@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block head %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/central.css') }}">
+{% endblock %}
+{% block body %}
+{% if errors %}
+<div class="message-bar">
+    <div class="alert alert-danger rounded-0 text-center" role="alert">
+        {% for error in errors %}
+            {{ error }}
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+<div>
+    <form method="post" action="{{ url_for('app_views.login') }}" class="user-form border p-5">
+        {{ form.csrf_token }}
+        <h2>Sign in</h2>
+        <span>Use your GymCorp account to book & enjoy</span>
+        <div class="form-group my-3">
+            {{ form.email(class='form-control p-3', placeholder='Email')}}
+        </div>
+        <div class="form-group my-3">
+            {{ form.password(class='form-control p-3', placeholder='Password')}}
+        </div>
+        <button type="submit" class="btn btn-primary py-3 my-3">Sign in</button>
+        <span>Not a member yet? <a href="{{ url_for('app_views.signup') }}">Sign up now</a>.</span>
+        <!-- <h5>OR</h5> -->
+        <button type="submit" class="btn btn-outline-secondary py-3 my-3">
+            <i class="bi bi-google"></i>&nbsp;
+            Sign in with Google
+        </button>
+    </form>
+</div>
+{% endblock %}

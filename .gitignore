@@ -1,0 +1,11 @@
+.vscode
+.idea
+.DS_Store
+*__pycache__
+logs/*
+!logs/*.py
+!logs/.gitkeep
+*.env
+*.db
+*.mp4
+*migrations

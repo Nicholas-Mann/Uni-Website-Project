@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Booking{% endblock %}
+{% block head %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+{% endblock %}
+{% block body %}
+{% if errors %}
+<div class="message-bar">
+    <div class="alert alert-danger rounded-0 text-center" role="alert">
+        {% for error in errors %}
+            {{ error }}
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+<div class="d-flex align-items-start">  
+    {% include "ui_snippets/sidebar-sep.html" %}
+    <div class="tab-content">
+        <div class="tab-content-title">
+            <h2>{{ session['current-user']['name'] }}'s upcoming</h2>
+        </div>
+        <hr />
+        <br />
+        <div class="row">
+            {% for booking in bookings %}
+                {% if bookings.index(booking) % 2 == 1%}
+                <div class="col-sm-6 mb-4 mb-sm-0">
+                {% else %}
+                <div class="col-sm-6 mb-4">
+                {% endif %}
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ booking.facility_name }}</h5>
+                            <p class="card-text">
+                                {{ booking.slot_date }} <br/>
+                                {{ booking.slot_start_time }} - {{ booking.slot_end_time }}
+                            </p>
+                            <a href="{{ url_for('app_views.remove_booking',booking_id=booking.id) }}" class="btn btn-primary">
+                                Cancel Booking
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Account{% endblock %}
+{% block head %}
+    {{ super() }}
+    <meta name="theme-color" content="#fff" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+{% endblock %}
+{% block body %}
+<div class="d-flex align-items-start">
+    {% include "ui_snippets/sidebar-sep.html" %}
+    <div class="tab-content">
+        <div class="row">
+            <div class="col-md-8 col-sm-12">
+                <div data-bs-spy="scroll" data-bs-target="#list-example" data-bs-smooth-scroll="true"
+                    class="scrollspy-example" tabindex="0">
+                    {% if errors %}
+                    <div class="message-bar">
+                        <div class="alert alert-danger rounded-0 text-center" role="alert">
+                            {% for error in errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                    <h2>Your Account</h2>
+                    <hr />
+                    <h4 id="list-item-1" class="mt-5">Account Info</h4>
+                    <hr />
+                    <form method="post" action="{{ url_for('app_views.account') }}">
+                        {{ form.csrf_token }}
+                        <div class="mb-3">
+                            <label for="formGroupExampleInput" class="form-label">Username</label>
+                            <div class="input-group">
+                                <div class="input-group-text">@</div>
+                                {{ form.name(class="form-control p-2", id="formGroupExampleInput", placeholder="Username", value=session.user['name']) }}
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="formGroupExampleInput" class="form-label">Phone</label>
+                            <div class="input-group">
+                                <div class="input-group-text">+44</div>
+                                {{ form.phone(class="form-control p-2", id="formGroupExampleInput", placeholder="Phone", value=session.user['phone']) }}
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="formGroupExampleInput2" class="form-label">Email address</label>
+                            {{ form.email(class="form-control p-2", id="formGroupExampleInput", placeholder="Email address", value=session.user['email']) }}
+                        </div>
+                        <input type="submit" class="btn btn-primary" value="Save Changes" />
+                    </form>
+                    <h4 id="list-item-2" class="mt-5">Membership</h4>
+                    <hr />
+                    {% if session.user['isMember'] %}
+                    <div class="mb-3">
+                        <label for="formGroupExampleInput" class="form-label">Membership plan</label>
+                        <select class="form-select mb-3" aria-label="Default select example">
+                            <option selected>GymCorp Plus (Monthly)</option>
+                            <option value="1">GymCorp Plus (Annually)</option>
+                        </select>
+                        <button type="button" class="btn btn-primary" id="change-membership">Change membership</button>
+                    </div>
+                    <div class="mb-3">
+                        <label for="formGroupExampleInput" class="form-label">Other membership options</label><br />
+                        <button type="button" class="btn btn-outline-primary" id="cancel-membership">Cancel membership</button>
+                    </div>
+                    {% else %}
+                    <span>You are on the Pay As You Go plan.</span>
+                    <div class="my-3">
+                        <button type="button" class="btn btn-primary" id="buy-membership">Join GymCorp Plus</button>
+                    </div>
+                    {% endif %}
+                    <h4 id="list-item-4" class="mt-5">Notifications</h4>
+                    <hr />
+                    <div class="mb-3">
+                        <div class="form-check form-switch mb-3 d-flex justify-content-between ps-0">
+                            <label class="form-check-label" for="flexSwitchCheckDefault">
+                                Exclusive membership offerings
+                            </label>
+                            <input class="form-check-input" type="checkbox" role="switch"
+                                id="flexSwitchCheckDefault">
+                        </div>
+                        <div class="form-check form-switch mb-3 d-flex justify-content-between ps-0">
+                            <label class="form-check-label" for="flexSwitchCheckChecked">
+                                Booking is confirmed
+                            </label>
+                            <input class="form-check-input" type="checkbox" role="switch"
+                                id="flexSwitchCheckChecked" checked>
+                        </div>
+                        <div class="form-check form-switch mb-3 d-flex justify-content-between ps-0">
+                            <label class="form-check-label" for="flexSwitchCheckDisabled">
+                                Booking changed or cancelled
+                            </label>
+                            <input class="form-check-input" type="checkbox" role="switch"
+                            id="flexSwitchCheckDisabled" disabled checked>
+                        </div>
+                    </div>
+                    <input type="submit" class="btn btn-primary" value="Save Changes" />
+                    <h4 id="list-item-5" class="mt-5">Account Status</h4>
+                    <hr />
+                    <div class="mb-3">
+                        <button class="btn btn-primary" onclick="window.location.href='logout';">Log Out</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" id="account-menu">
+                <div id="list-example" class="list-group">
+                    <a class="list-group-item list-group-item-action" href="#list-item-1">Account Info</a>
+                    <a class="list-group-item list-group-item-action" href="#list-item-2">Membership</a>
+                    <a class="list-group-item list-group-item-action" href="#list-item-4">Notifications</a>
+                    <a class="list-group-item list-group-item-action" href="#list-item-5">Account Status</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://js.stripe.com/v3/"></script>
+<script src="{{ url_for('static', filename='js/payment.js') }}"></script>
+{% endblock %}

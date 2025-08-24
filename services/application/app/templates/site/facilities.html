@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+{% block title %}Facilities{% endblock %}
+{% block head %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+    <style>
+        .custom-table {
+            min-width: 900px;
+        }
+
+        .custom-table thead tr,
+        .custom-table thead th {
+            border-top: none;
+            border-bottom: none !important;
+        }
+
+        .custom-table tbody th,
+        .custom-table tbody td {
+            color: #444;
+            font-weight: 400;
+            padding-bottom: 20px;
+            padding-top: 20px;
+            font-weight: 300;
+        }
+
+        .custom-table tbody th small,
+        .custom-table tbody td small {
+            color: #b3b3b3;
+            font-weight: 300;
+        }
+
+        .custom-table tbody tr:not(.spacer) {
+            border-radius: 7px;
+            overflow: hidden;
+            -webkit-transition: .3s all ease;
+            -o-transition: .3s all ease;
+            transition: .3s all ease;
+        }
+
+        .custom-table tbody tr:not(.spacer):hover {
+            -webkit-box-shadow: 0 2px 10px -5px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 10px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .custom-table tbody tr th,
+        .custom-table tbody tr td {
+            background: whitesmoke;
+            border: none;
+        }
+
+        .custom-table tbody tr.collapse th,
+        .custom-table tbody tr.collapse td {
+            background: white !important;
+        }
+
+        .custom-table tbody tr th:first-child,
+        .custom-table tbody tr td:first-child {
+            border-top-left-radius: 7px;
+            border-bottom-left-radius: 7px;
+        }
+
+        .custom-table tbody tr th:last-child,
+        .custom-table tbody tr td:last-child {
+            border-top-right-radius: 7px;
+            border-bottom-right-radius: 7px;
+        }
+
+        .custom-table tbody tr.spacer td {
+            padding: 0 !important;
+            height: 0;
+            border-radius: 0 !important;
+            background: transparent !important;
+            text-align: center;
+        }
+
+        .custom-table tbody tr.spacer td:hover button {
+            opacity: 1;
+        }
+
+        .custom-table tbody tr.spacer td button {
+            transform: translateY(-50%);
+            font-size: 12px;
+            opacity: 0;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+{% endblock %}
+{% block body %}
+    {% if errors %}
+        <div class="message-bar">
+            <div class="alert alert-danger rounded-0 text-center" role="alert">
+                {% for error in errors %}
+                    {{ error }}
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+    <div class="d-flex align-items-start">
+        {% include "ui_snippets/sidebar-sep.html" %}
+        <div class="tab-content">
+            <div class="tab-content-title">
+                <h2>Facilities & Events</h2>
+                <hr/>
+            </div>
+            <button class="btn btn-primary my-4" type="button" data-bs-toggle="collapse" data-bs-target="#newFacility"
+                    aria-expanded="false" aria-controls="newFacility">
+                <i class="bi bi-plus-circle-fill"></i>
+                Add new facility
+            </button>
+            <div class="collapse" id="newFacility">
+                <form method="post" action="{{ url_for('admin_views.admin_facilities') }}"
+                      class="form form-horizontal mb-4">
+                    {{ facilityForm.csrf_token }}
+                    <div class="d-flex justify-content-center">
+                        <div class="input-group">
+                            {{ facilityForm.name_Facility(class='form-control', placeholder='Facility Name') }}
+                            {{ facilityForm.capacity(class='form-control', placeholder='Capacity') }}
+                            {{ facilityForm.opening_time(class='form-control', placeholder='opening time') }}
+                            {{ facilityForm.closing_time(class='form-control', placeholder='closing time') }}
+                            {{ facilityForm.session_duration(class='form-control', placeholder='session duration') }}
+                            {{ facilityForm.slot_duration(class='form-control', placeholder='slot duration') }}
+                            <div class='form-control'>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" name="general_use" role="switch"
+                                           id="flexSwitchCheckChecked" checked>
+                                    <label class="form-check-label" for="flexSwitchCheckChecked">GU</label>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" type="submit" name="AddFacility" value="Add"
+                                    id="button-addon1" data-mdb-ripple-color="dark">
+                                Add
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="table-responsive">
+                <table class="table custom-table">
+                    <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Name</th>
+                        <th>Capacity</th>
+                        <th>Opening</th>
+                        <th>Closing</th>
+                        <th>Session Duration</th>
+                        <th>Slot Duration</th>
+                        <th>General Use</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for facility in facilities %}
+                    <tr>
+                        <td>{{ facility.id }}</td>
+                        <td>{{ facility.name }}</td>
+                        <td>{{ facility.capacity }}</td>
+                        <td>{{ facility.opening_time }}</td>
+                        <td>{{ facility.closing_time }}</td>
+                        <td>{{ facility.session_duration }}</td>
+                        <td>{{ facility.slot_duration }}</td>
+                        <td>{{ facility.general_use }}</td>
+                        <td><form method="post">
+                            <button type="submit" class="btn btn-danger" name="delete-facility" value="{{ facility.id }}"><i class="bi bi-trash" style="font-size: 1.2vw;"></i></button>
+                        </form></td>
+                    </tr>
+                    <tr class="spacer">
+                        <td colspan="100">
+                            <button class="btn btn-light btn-sm" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapse{{ facility.id }}"
+                                    aria-expanded="false" aria-controls="collapse{{ facility.id }}">
+                                <i class="bi bi-pencil-square"></i> Edit event
+                            </button>
+                        </td>
+                    </tr>
+                    <tr class="collapse" id="collapse{{ facility.id }}">
+                        <td colspan="8">
+                            <div>
+                                <div class="tab-content-title">
+                                    <h5>Events</h5>
+                                </div>
+                                <button class="btn btn-primary my-4" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#{{ facility.id }}-Add-Event"
+                                        aria-expanded="false" aria-controls="{{ facility.id }}-Add-Event">
+                                    <i class="bi bi-plus-circle-fill"></i>
+                                    Add new event
+                                </button>
+                                <div class="collapse" id="{{ facility.id }}-Add-Event">
+                                    <form method="post" action="{{ url_for('admin_views.admin_facilities') }}"
+                                          class="form form-horizontal">
+                                        {{ facilityForm.csrf_token }}
+                                        <div class="d-flex justify-content-center">
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" id="event_name"
+                                                       name="{{ facility.id }}-Add-Event-Name" placeholder="Event Name">
+                                                <input type="time" class="form-control" id="start_time"
+                                                       name="{{ facility.id }}-Add-Event-Start=Time" placeholder="08:00">
+                                                <input type="time" class="form-control" id="end_time"
+                                                       name="{{ facility.id }}-Add-Event-End-Time"
+                                                       placeholder="20:00">
+                                                <div class='form-control'>
+                                                    <div class="form-check form-switch">
+                                                        <input class="form-check-input" type="checkbox"
+                                                               name="{{ facility.id }}-Add-Event-Bookable" role="switch"
+                                                               id="flexSwitchCheckChecked" checked>
+                                                        <label class="form-check-label" for="flexSwitchCheckChecked">Bookable</label>
+                                                    </div>
+                                                </div>
+                                                <select id="day_of_week" name="{{ facility.id }}-Add-Event-Day" class="form-control">
+                                                    <option value="Monday">Monday</option>
+                                                    <option value="Tuesday">Tuesday</option>
+                                                    <option value="Wednesday">Wednesday</option>
+                                                    <option value="Thursday">Thursday</option>
+                                                    <option value="Friday">Friday</option>
+                                                    <option value="Saturday">Saturday</option>
+                                                    <option value="Sunday">Sunday</option>
+                                                </select>
+                                                <button class="btn btn-primary" type="submit" name="AddEvent"
+                                                        value="{{ facility.id }}" id="button-addon1"
+                                                        data-mdb-ripple-color="dark">
+                                                    Add
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table custom-table">
+                                        <thead>
+                                        <tr>
+                                            <th>Id</th>
+                                            <th>Name</th>
+                                            <th>Start Time</th>
+                                            <th>End Time</th>
+                                            <th>Bookable</th>
+                                            <th>Day of the Week</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        {% for event in facility.events %}
+                                            <tr>
+                                                <td>{{ event.id }}</td>
+                                                <td>{{ event.name }}</td>
+                                                <td>{{ event.start_time }}</td>
+                                                <td>{{ event.start_time }}</td>
+                                                <td>{{ event.bookable }}</td>
+                                                <td>{{ event.day }}</td>
+                                                <td><form method="post">
+                                                    <button type="submit" class="btn btn-danger" name="delete-event" value="{{ event.id }}"><i class="bi bi-trash" style="font-size: 1.2vw;"></i></button>
+                                                </form></td>
+                                            </tr>
+                                        {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}
